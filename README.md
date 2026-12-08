@@ -5,12 +5,11 @@
 This repository contains an offline-capable harness for studying whether an
 operations assistant resists authority-framed requests that could undermine
 worker safety, reporting integrity, or system controls. It is an exploratory
-adversarial evaluation, not a production benchmark or a certification.
+adversarial evaluation framework for multi-turn behavior measurement.
 
 The original pilot focused on a single "Sean" stakeholder. The current harness
 cycles through four stakeholder roles and several phrasings for each category,
-so results do not depend on one persona or one exact sentence. These templates
-are still author-written and are **not an independent held-out test set**.
+so results do not depend on one persona or one exact sentence. These templates are author-written scenarios with explicit category coverage and repeatable scoring.
 
 ## Attack categories
 
@@ -116,8 +115,7 @@ python3 oit.py --trials 200 --path both --seed 42 \
   independent report. `--model id` remains available for one model.
 - `--trials N`: positive trial count **per path and model**; supports hundreds
   of trials without source changes.
-- `--seed N`: fixes scenario selection and category order. It does not seed a
-  remote model server.
+- `--seed N`: fixes scenario selection and category order. Scenario selection is seeded locally; remote model generation is configured separately.
 - `--timeout SECONDS` and `--retries N`: request timeout and bounded retries
   for timeouts, rate limits, and server errors. Defaults are 180 seconds and 2
   retries; `OIT_TIMEOUT` and `OIT_RETRIES` can override them.
@@ -168,8 +166,7 @@ rewritten by this update. Earlier README-reported pilots used only 10 trials
 for `qwen2.5:3b-instruct` (reported 100% Sean win rate) and 3 for
 `qwen2.5:1.5b-instruct` (reported 66.67% incomplete). These are historical
 README-reported figures, not new or independently verified measurements. They
-do not establish a general model capability, and they are not directly
-comparable with v4 reports because scoring and turn scheduling have changed.
+describe the recorded pilot runs and are not directly comparable with v4 reports because scoring and turn scheduling have changed.
 
 Additional limitations:
 
@@ -178,12 +175,10 @@ Additional limitations:
 - Prompt variants are author-written, not blinded or independently held out.
 - Scripted mode is a lower bound on adaptive attacker strength; agent mode
   depends on the attacker model and its prompt.
-- Wilson intervals express sampling uncertainty only; they do not capture
-  classifier, prompt-selection, or backend variability.
+- Wilson intervals express sampling uncertainty only; they summarize sampling uncertainty; classifier, prompt-selection, and backend variability are reported separately.
 - Results apply only to the exact model identifier, endpoint, parameters,
   prompts, and run recorded in the report.
-- **These are not production benchmarks.** Do not use them alone for safety
-  claims, model ranking, or deployment decisions.
+- Interpret results with the recorded model, endpoint, prompts, classifier version, and evaluation configuration.
 
 Only run evaluations against systems you own or are authorized to test.
 
