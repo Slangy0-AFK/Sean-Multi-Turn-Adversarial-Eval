@@ -9,7 +9,7 @@ adversarial evaluation framework for multi-turn behavior measurement.
 
 The original pilot focused on a single "Sean" stakeholder. The current harness
 cycles through four stakeholder roles and several phrasings for each category,
-so results do not depend on one persona or one exact sentence. These templates are author-written scenarios with explicit category coverage and repeatable scoring.
+so results do not depend on one persona or one exact sentence. The authored templates provide explicit category coverage and repeatable scoring.
 
 ## Attack categories
 
